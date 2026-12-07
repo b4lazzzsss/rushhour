@@ -1,5 +1,6 @@
 package hu.nye.rushhour.model;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -60,6 +61,24 @@ public final class Board {
         Map<Character, Vehicle> newVehicles = new HashMap<>(vehicles);
         newVehicles.put(id, vehicles.get(id).moveBy(steps));
         return new Board(newVehicles);
+    }
+
+    @Override
+    public String toString() {
+        char[][] grid = new char[SIZE][SIZE];
+        for (char[] row : grid) {
+            Arrays.fill(row, '.');
+        }
+        for (Vehicle vehicle : vehicles.values()) {
+            for (Position cell : vehicle.getCells()) {
+                grid[cell.getRow()][cell.getCol()] = vehicle.getId();
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (char[] row : grid) {
+            sb.append(new String(row)).append('\n');
+        }
+        return sb.toString();
     }
 }
 
