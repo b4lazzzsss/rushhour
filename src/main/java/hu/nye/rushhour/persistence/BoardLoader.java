@@ -31,12 +31,11 @@ public final class BoardLoader {
             if (line.isBlank()) {
                 continue;
             }
-            // TODO: rajonni, hogy hol a hiba?
             Vehicle vehicle = parseLine(line);
             if (vehicles.containsKey(vehicle.getId())) {
                 throw new IllegalArgumentException("Duplicate vehicle id " + vehicle.getId());
             }
-            vehicle.getId();
+            vehicles.put(vehicle.getId(), vehicle);
         }
         if (!vehicles.containsKey('A') || !vehicles.containsKey('B')) {
             throw new IllegalArgumentException("The map must contain vehicles A and B");
