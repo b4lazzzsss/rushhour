@@ -24,7 +24,8 @@ public final class Board {
         return vehicles;
     }
     public boolean isFree(final Position position, final char ignore) {
-        if (position.getRow() < 0 || position.getRow() > SIZE) {
+        if (position.getRow() < 0 || position.getRow() >= SIZE
+                || position.getCol() < 0 || position.getCol() >= SIZE) {
             return false;
         }
         for (Vehicle vehicle : vehicles.values()) {
@@ -51,9 +52,10 @@ public final class Board {
         }
         return true;
     }
+
     public Board move(final char id, final int steps) {
-        if(!canMove(id, steps)) {
-            throw new IllegalArgumentException("Invalid move by " + id + " steps: " +steps);
+        if (!canMove(id, steps)) {
+            throw new IllegalArgumentException("Invalid move by " + id + " steps: " + steps);
         }
         Map<Character, Vehicle> newVehicles = new HashMap<>(vehicles);
         newVehicles.put(id, vehicles.get(id).moveBy(steps));
