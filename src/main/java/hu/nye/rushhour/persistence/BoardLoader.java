@@ -3,6 +3,7 @@ package hu.nye.rushhour.persistence;
 import hu.nye.rushhour.model.Board;
 import hu.nye.rushhour.model.Position;
 import hu.nye.rushhour.model.Vehicle;
+import hu.nye.rushhour.model.GameState;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,11 +25,16 @@ import org.slf4j.LoggerFactory;
 public final class BoardLoader {
     private static final Logger LOGGER = LoggerFactory.getLogger(BoardLoader.class);
 
-    public Board load(final Path path) throws IOException {
+    public GameState load(final Path path) throws IOException {
         List<String> lines = Files.readAllLines(path);
         Map<Character, Vehicle> vehicles = new HashMap<>();
+        char turn = 'A';
         for (String line : lines) {
             if (line.isBlank()) {
+                continue;
+            }
+            if (line.trim().startsWith("TURN")) {
+                turn = parseTurn(line.trim());
                 continue;
             }
             Vehicle vehicle = parseLine(line);
@@ -55,7 +61,7 @@ public final class BoardLoader {
         }
 
         LOGGER.info("Loaded {} vehicles from {}", vehicles.size(), path);
-        return new Board(vehicles);
+        return new GameState(new Board(vehicles), turn);
     }
 
     private Vehicle parseLine(final String line) {
@@ -78,5 +84,12 @@ public final class BoardLoader {
             return false;
         }
         throw new IllegalArgumentException("Invalid orientation: " + text);
+    }
+    private char parseTurn(final String line) {
+        String[] parts = line.split("\\s+");
+        if (parts.length != 2 || !("A".equals(parts[1]) || "B".equals(parts[1]))) {
+            throw new IllegalArgumentException("Invalid turn line: " + line);
+        }
+        return parts[1].charAt(0);
     }
 }

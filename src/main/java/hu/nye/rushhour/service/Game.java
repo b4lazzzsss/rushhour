@@ -1,22 +1,33 @@
 package hu.nye.rushhour.service;
 
 import hu.nye.rushhour.model.Board;
+import hu.nye.rushhour.model.GameState;
+import hu.nye.rushhour.persistence.BoardWriter;
+import hu.nye.rushhour.persistence.SaveFile;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Optional;
 import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * A parancssoros játékmenet: az ember (A jármű) és a gép (B jármű) felváltva lép.
+ */
 public final class Game {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Game.class);
 
-    private  Board board;
+    private Board board;
+    private char turn;
     private final String playerName;
     private final Scanner scanner;
     private final ComputerPlayer computer;
 
-    public Game(final Board board, final String playerName, final Scanner scanner, final ComputerPlayer computer) {
-        this.board = board;
+    public Game(final GameState state, final String playerName,
+                final Scanner scanner, final ComputerPlayer computer) {
+        this.board = state.board();
+        this.turn = state.turn();
         this.playerName = playerName;
         this.scanner = scanner;
         this.computer = computer;
@@ -26,21 +37,25 @@ public final class Game {
         System.out.println("Rush Hour");
         System.out.println("Te vagy az (A) járművel, a gép a (B) járművel!");
         System.out.println("Neked jobb oldalt kell elhagyni a pályát a nyeréshez, a gépnek a bal oldalt.");
-        System.out.println("Lépés: <jarmu> <lepesszam>, pl. 'A 2' (jobbra/le), C -1 (balra/fel).");
-        System.out.println("Kilépés: quit");
+        System.out.println("Lépés: <jarmu> <lepesszam>, pl. 'A 2' (jobbra/le), 'C -1' (balra/fel).");
+        System.out.println("Mentés: save    Kilépés: quit");
         while (true) {
             System.out.println(board);
-            if (!humanTurn()) {
-                System.out.println("Kilépés.");
-                return;
-            }
-            if (checkWinner()) {
-                return;
+            if (turn == 'A') {
+                if (!humanTurn()) {
+                    System.out.println("Kilépés.");
+                    return;
+                }
+                if (checkWinner()) {
+                    return;
+                }
+                turn = 'B';
             }
             computerTurn();
             if (checkWinner()) {
                 return;
             }
+            turn = 'A';
         }
     }
 
@@ -53,6 +68,10 @@ public final class Game {
             String line = scanner.nextLine().trim();
             if (line.equalsIgnoreCase("quit")) {
                 return false;
+            }
+            if (line.equalsIgnoreCase("save")) {
+                save();
+                continue;
             }
             String[] parts = line.split("\\s+");
             if (parts.length != 2 || parts[0].length() != 1) {
@@ -72,7 +91,7 @@ public final class Game {
                 continue;
             }
             board = board.move(id, steps);
-            LOGGER.info(playerName + " lépett {}, {}", id, steps);
+            LOGGER.info("{} moved {} by {}", playerName, id, steps);
             return true;
         }
     }
@@ -84,14 +103,26 @@ public final class Game {
             return;
         }
         board = board.move(move.get().id(), move.get().steps());
-        System.out.println("A gep lepett: " + move.get().id() + " " + move.get().steps());
-        LOGGER.info("Gép lépett {}, {}", move.get().id(), move.get().steps());
+        System.out.println("A gép lépett: " + move.get().id() + " " + move.get().steps());
+        LOGGER.info("Computer moved {} by {}", move.get().id(), move.get().steps());
+    }
+
+    private void save() {
+        Path path = SaveFile.pathFor(playerName);
+        try {
+            new BoardWriter().save(path, new GameState(board, turn));
+            System.out.println("Mentve: " + path);
+            LOGGER.info("Game saved to {}", path);
+        } catch (IOException e) {
+            System.out.println("Nem sikerült menteni.");
+            LOGGER.error("Save failed", e);
+        }
     }
 
     private boolean checkWinner() {
         if (board.hasWon('A')) {
             System.out.println(board);
-            System.out.println("Nyertel, " + playerName + "!");
+            System.out.println("Nyertél, " + playerName + "!");
             return true;
         }
         if (board.hasWon('B')) {
@@ -101,5 +132,4 @@ public final class Game {
         }
         return false;
     }
-
 }
