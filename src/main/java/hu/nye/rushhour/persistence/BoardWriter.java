@@ -2,6 +2,7 @@ package hu.nye.rushhour.persistence;
 
 import hu.nye.rushhour.model.GameState;
 import hu.nye.rushhour.model.Vehicle;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

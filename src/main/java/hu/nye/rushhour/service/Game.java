@@ -4,10 +4,12 @@ import hu.nye.rushhour.model.Board;
 import hu.nye.rushhour.model.GameState;
 import hu.nye.rushhour.persistence.BoardWriter;
 import hu.nye.rushhour.persistence.SaveFile;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 import java.util.Scanner;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

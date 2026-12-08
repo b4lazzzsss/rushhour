@@ -6,11 +6,13 @@ import hu.nye.rushhour.persistence.SaveFile;
 import hu.nye.rushhour.service.BoardFactory;
 import hu.nye.rushhour.service.ComputerPlayer;
 import hu.nye.rushhour.service.Game;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Random;
 import java.util.Scanner;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -34,7 +34,7 @@ public final class Vehicle {
     public List<Position> getCells() {
         if (horizontal) {
             return List.of(position,
-            new Position(position.getRow(), position.getCol() + 1));
+                    new Position(position.getRow(), position.getCol() + 1));
         }
         return List.of(position,
                 new Position(position.getRow() + 1, position.getCol()));

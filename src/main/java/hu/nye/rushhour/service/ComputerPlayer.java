@@ -2,6 +2,7 @@ package hu.nye.rushhour.service;
 
 import hu.nye.rushhour.model.Board;
 import hu.nye.rushhour.model.Vehicle;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -32,9 +33,10 @@ public final class ComputerPlayer {
         }
         return Optional.empty();
     }
+
     private List<Move> possibleMoves(final Board board, final char id) {
         List<Move> moves = new ArrayList<>();
-        for (int steps = -(Board.SIZE -1); steps <= Board.SIZE -1; steps++) {
+        for (int steps = -(Board.SIZE - 1); steps <= Board.SIZE - 1; steps++) {
             if (steps != 0 && board.canMove(id, steps)) {
                 moves.add(new Move(id, steps));
             }

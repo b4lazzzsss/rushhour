@@ -85,6 +85,7 @@ public final class BoardLoader {
         }
         throw new IllegalArgumentException("Invalid orientation: " + text);
     }
+
     private char parseTurn(final String line) {
         String[] parts = line.split("\\s+");
         if (parts.length != 2 || !("A".equals(parts[1]) || "B".equals(parts[1]))) {
