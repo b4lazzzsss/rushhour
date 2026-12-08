@@ -30,6 +30,14 @@ public final class Main {
             LOGGER.warn("Could not load map.txt ({}), using the default board", e.getMessage());
             board = BoardFactory.createDefault();
         }
-        new Game(board, new Scanner(System.in), new ComputerPlayer(new Random())).start();
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Add meg a neved:  ");
+        String name  = scanner.hasNextLine() ?  scanner.nextLine().trim() : "";
+        if (name.isEmpty()) {
+            name = "Jatekos";
+        }
+        new Game(board, name, scanner, new ComputerPlayer(new Random())).start();
     }
+
 }
