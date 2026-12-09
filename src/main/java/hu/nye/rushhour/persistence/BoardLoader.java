@@ -49,7 +49,8 @@ public final class BoardLoader {
         Set<Position> occupied = new HashSet<>();
         for (Vehicle vehicle : vehicles.values()) {
             for (Position cell : vehicle.getCells()) {
-                if (cell.getRow() < 0 || cell.getRow() >= Board.SIZE || cell.getCol() < 0 || cell.getCol() >= Board.SIZE) {
+                if (cell.getRow() < 0 || cell.getRow() >= Board.SIZE
+                        || cell.getCol() < 0 || cell.getCol() >= Board.SIZE) {
                     throw new IllegalArgumentException(
                             "Vehicle " + vehicle.getId() + " is outside the board");
                 }

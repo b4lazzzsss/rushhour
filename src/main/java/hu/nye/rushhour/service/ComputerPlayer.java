@@ -13,6 +13,9 @@ import java.util.Random;
  * a cp veletlenszeruen valaszt jarmuvet es annak lepeset
  */
 public final class ComputerPlayer {
+    /**
+     * Egy lépés: melyik jármű, hány cellát (negatív = balra vagy fel).
+     */
     public record Move(char id, int steps) {
     }
 

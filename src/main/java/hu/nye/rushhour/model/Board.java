@@ -98,5 +98,3 @@ public final class Board {
         return sb.toString();
     }
 }
-
-

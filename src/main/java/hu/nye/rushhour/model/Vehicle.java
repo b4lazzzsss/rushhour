@@ -2,7 +2,9 @@ package hu.nye.rushhour.model;
 
 import java.util.List;
 import java.util.Objects;
-
+/**
+ * Egy jármű a táblán. Mindig 2 hosszú, az iránya nem változik.
+ */
 public final class Vehicle {
     public static final int LENGTH = 2;
 
